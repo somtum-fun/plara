@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Pla-ra's HTTP server: stars and pp of plays in pinned custom ruleset releases (docs/server.md). It runs the
+    rulesets' own, third-party code, so keep it a process of its own: a ruleset that hangs or crashes takes this down,
+    not your game server.
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- osu!fps and FPSosu are built on osu!'s ruleset. -->
+    <PackageReference Include="ppy.osu.Game.Rulesets.Osu" Version="2026.1026.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Somtum.Plara/Somtum.Plara.csproj" />
+  </ItemGroup>
+
+</Project>

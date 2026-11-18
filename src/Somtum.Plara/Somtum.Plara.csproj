@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Pla-ra: star rating and pp for custom osu!lazer rulesets. Only osu.Game is used, so the same three files build
+    into a game client's osu.Game too (copy this folder in), and the numbers a player sees are the server's.
+  -->
+  <PropertyGroup>
+    <Description>Star rating and pp for custom osu!lazer rulesets.</Description>
+    <PackageId>Somtum.Plara</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ppy.osu.Game" Version="2026.1026.0" />
+  </ItemGroup>
+
+</Project>

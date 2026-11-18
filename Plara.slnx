@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Somtum.Plara.Server/Somtum.Plara.Server.csproj" />
+    <Project Path="src/Somtum.Plara/Somtum.Plara.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Somtum.Plara.Tests/Somtum.Plara.Tests.csproj" />
+  </Folder>
+</Solution>
