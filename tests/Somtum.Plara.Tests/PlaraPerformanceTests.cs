@@ -85,4 +85,12 @@ public class PlaraPerformanceTests
 
     [Fact]
     public void Osus_own_rulesets_are_left_alone() => Assert.Null(PlaraProfiles.Find("osu.Game.Rulesets.Osu"));
+
+    [Fact]
+    public void Bad_input_gives_zero_not_nan_or_infinity()
+    {
+        Assert.Equal(0, PlaraPerformanceCalculator.Calculate(hishigata, 5, 1000, double.NaN, 0, []));
+        double? huge = PlaraPerformanceCalculator.Calculate(hishigata, 1e200, 1000, 1, 0, []);
+        Assert.True(huge is null || double.IsFinite(huge.Value));
+    }
 }
