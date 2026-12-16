@@ -66,6 +66,15 @@ public sealed class PlaraService : IDisposable
     private readonly ConcurrentDictionary<string, string> _loadedAssemblies = new(StringComparer.Ordinal);
     private readonly SemaphoreSlim _loading = new(1, 1);
 
+    static PlaraService()
+    {
+        _ = typeof(osu.Framework.Game).Assembly;
+        _ = typeof(Ruleset).Assembly;
+        _ = typeof(osu.Game.Rulesets.Osu.OsuRuleset).Assembly;
+        AssemblyLoadContext.Default.Resolving += (_, name) =>
+            AssemblyLoadContext.Default.Assemblies.FirstOrDefault(a => a.GetName().Name == name.Name);
+    }
+
     public PlaraService(PlaraOptions options, IHttpClientFactory http, IMemoryCache cache, IHostApplicationLifetime lifetime, ILogger<PlaraService> log)
     {
         _options = options;

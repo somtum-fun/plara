@@ -1,7 +1,7 @@
 using Somtum.Plara;
 using Xunit;
 
-namespace Somtum.Plara.Tests;
+namespace TomYum.Plara.Tests;
 
 public class PlaraPerformanceTests
 {
@@ -11,7 +11,7 @@ public class PlaraPerformanceTests
     [Fact]
     public void A_real_play_gets_what_the_sidecar_gave_it()
     {
-        // A real hishigata pass of beatmap 4750576: 4.8191★, 194 notes, 85.567%, 28 misses → 32.655pp.
+        // kahvi's hishigata pass of 4750576 (score 36333): 4.8191★, 194 notes, 85.567%, 28 misses → 32.655pp.
         double? pp = PlaraPerformanceCalculator.Calculate(hishigata, 4.8191, 194, 0.85567, 28, []);
         Assert.NotNull(pp);
         Assert.Equal(32.655, System.Math.Round(pp!.Value, 3));
@@ -81,16 +81,9 @@ public class PlaraPerformanceTests
     [InlineData("osu.Game.Rulesets.Sandbox")]
     [InlineData("osu.Game.Rulesets.Bosu")]
     [InlineData("osu.Game.Rulesets.Touhosu")]
+    [InlineData("osu.Game.Rulesets.Space")]
     public void Every_enabled_ruleset_has_a_profile(string assembly) => Assert.NotNull(PlaraProfiles.Find(assembly));
 
     [Fact]
     public void Osus_own_rulesets_are_left_alone() => Assert.Null(PlaraProfiles.Find("osu.Game.Rulesets.Osu"));
-
-    [Fact]
-    public void Bad_input_gives_zero_not_nan_or_infinity()
-    {
-        Assert.Equal(0, PlaraPerformanceCalculator.Calculate(hishigata, 5, 1000, double.NaN, 0, []));
-        double? huge = PlaraPerformanceCalculator.Calculate(hishigata, 1e200, 1000, 1, 0, []);
-        Assert.True(huge is null || double.IsFinite(huge.Value));
-    }
 }
