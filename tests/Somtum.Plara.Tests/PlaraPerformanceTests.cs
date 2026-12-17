@@ -81,6 +81,7 @@ public class PlaraPerformanceTests
     [InlineData("osu.Game.Rulesets.Sandbox")]
     [InlineData("osu.Game.Rulesets.Bosu")]
     [InlineData("osu.Game.Rulesets.Touhosu")]
+    [InlineData("osu.Game.Rulesets.Keybosu")]
     [InlineData("osu.Game.Rulesets.Space")]
     public void Every_enabled_ruleset_has_a_profile(string assembly) => Assert.NotNull(PlaraProfiles.Find(assembly));
 

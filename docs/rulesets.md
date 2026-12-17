@@ -44,6 +44,8 @@ The table lists the mods that give pp beyond the rate mods (DT, NC, HT, DC), whi
 | swing | `osu.Game.Rulesets.Swing` | Pla-ra | 0.106 | NF SD NS AN | EZ ×0.5 |
 | bosu | `osu.Game.Rulesets.Bosu` | Pla-ra | 0.071 | NF SD | EZ ×0.5, HD ×1.05 |
 | touhosu | `osu.Game.Rulesets.Touhosu` | Pla-ra | 0.071 | NF SD DM NR | EZ ×0.5, HD ×1.05 |
+| keybosu! | `osu.Game.Rulesets.Keybosu` | Pla-ra | 0.173 | NF HR SD PF OG MR | EZ ×0.5, HD ×1.05 |
+| osu!space | `osu.Game.Rulesets.Space` | own | 1 | NF PF AC NS | none |
 | sandbox | `osu.Game.Rulesets.Sandbox` | Pla-ra | 0.123 | none | gives no pp (stars only) |
 
 For osu!fps and FPSosu, EZ, HR and FL are ×1 because osu!'s stars already count them.
