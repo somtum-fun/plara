@@ -7,6 +7,7 @@ ruleset DLL's **assembly name**: the game and the server can both read it from a
 - **Scale**: multiplies Pla-ra's stars (1 for `Own`).
 - **Mods**: the mods that give pp, with their multipliers. **Any other mod gives no pp.**
 - **GivesPp**: false for a ruleset that isn't really a game (sandbox): stars only.
+- **Dodging**: a bullet-dodging ruleset (bosu, touhosu): each hit taken costs 3% and bullets don't make the length bonus ([pp.md](pp.md)).
 
 ## Mod policy
 
@@ -34,7 +35,7 @@ The table lists the mods that give pp beyond the rate mods (DT, NC, HT, DC), whi
 
 | Ruleset | Assembly | Stars | Scale | Mods ×1 | Other multipliers |
 |---|---|---|---|---|---|
-| sentakki | `osu.Game.Rulesets.Sentakki` | Pla-ra | 0.105 | HR SD PF C AC EX CL MR TD | HD ×1.05 |
+| sentakki | `osu.Game.Rulesets.Sentakki` | Pla-ra | 0.105 | NF HR SD PF C AC EX CL MR TD | HD ×1.05 |
 | tau | `osu.Game.Rulesets.Tau` | own | 1 | NF HR SD PF ST IS RX AP | EZ ×0.5, LN ×0.8, LT ×0.8, FO ×1.05, FI ×1.05, FL ×1.10 |
 | rush! | `osu.Game.Rulesets.Rush` | Pla-ra | 0.109 | NF SD PF | FL ×1.10 |
 | hishigata | `osu.Game.Rulesets.Hishigata` | Pla-ra | 0.123 | NF HR SD IN UW | HD ×1.05, TW ×0.8 |
@@ -42,8 +43,8 @@ The table lists the mods that give pp beyond the rate mods (DT, NC, HT, DC), whi
 | osu!fps | `osu.Game.Rulesets.Fposu` | own (osu!'s) | 1 | NF EZ HR SD PF FL ST AC TP CL RD MR AL SG TD RX AP | HD ×1.05, TC ×1.05, BL ×1.10, SO ×0.95 |
 | FPSosu | `osu.Game.Rulesets.FPSosu` | own (osu!'s) | 1 | same as osu!fps | same as osu!fps |
 | swing | `osu.Game.Rulesets.Swing` | Pla-ra | 0.106 | NF SD NS AN | EZ ×0.5 |
-| bosu | `osu.Game.Rulesets.Bosu` | Pla-ra | 0.071 | NF SD | EZ ×0.5, HD ×1.05 |
-| touhosu | `osu.Game.Rulesets.Touhosu` | Pla-ra | 0.071 | NF SD DM NR | EZ ×0.5, HD ×1.05 |
+| bosu | `osu.Game.Rulesets.Bosu` | Pla-ra | 0.071 | NF SD | EZ ×0.5, HD ×1.05; dodging ([pp.md](pp.md)) |
+| touhosu | `osu.Game.Rulesets.Touhosu` | Pla-ra | 0.071 | NF SD DM NR | EZ ×0.5, HD ×1.05; dodging ([pp.md](pp.md)) |
 | keybosu! | `osu.Game.Rulesets.Keybosu` | Pla-ra | 0.173 | NF HR SD PF OG MR | EZ ×0.5, HD ×1.05 |
 | osu!space | `osu.Game.Rulesets.Space` | own | 1 | NF PF AC NS | none |
 | sandbox | `osu.Game.Rulesets.Sandbox` | Pla-ra | 0.123 | none | gives no pp (stars only) |

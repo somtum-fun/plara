@@ -49,14 +49,18 @@ A play's pp and stars.
   "statistics": { "great": 150, "ok": 16, "miss": 28 },
   "maximum_statistics": { "great": 194 },
   "accuracy": 0.85567,
-  "passed": true
+  "passed": true,
+  "checksum": "3b2c1f6a0d0f4f6e9b8a7c6d5e4f3a2b"
 }
 ```
 
 - `mods`: lazer's JSON (`[{acronym, settings?}]`), as the client submitted them.
 - `statistics` and `maximum_statistics`: by lazer's `HitResult` names (`great`, `ok`, `miss`, `large_tick_hit`, …), as
   osu-web stores a score's.
-- `accuracy`: the ruleset's own accuracy for the play.
+- `accuracy`: the ruleset's own accuracy for the play. pp uses it, but never more than the ruleset's score processor makes
+  of `statistics` and `maximum_statistics` (so a made-up accuracy can't add pp).
+- `checksum` (optional, also on `/stars` and `/pp-calc`): the .osu MD5 the play was on (lazer's `beatmap_hash`). A kept
+  .osu that isn't it is fetched again from osu.ppy.sh; one that still isn't it gets `retry: true`.
 
 ```json
 { "pp": 34.287, "stars": 4.8191, "version": 1, "reason": null, "retry": false }
@@ -73,14 +77,16 @@ A play's pp and stars.
 | The downloaded ruleset isn't the pinned one (its SHA-256 differs). | false |
 | The ruleset couldn't rate beatmap …: … | false |
 | Couldn't download the ruleset / get beatmap …'s .osu: … | **true** |
+| Beatmap …'s .osu isn't the version the play was on (MD5 …). | **true** |
 | Rating beatmap … took longer than 30 s. | **true** |
 | … was pinned again: the sidecar is restarting to load it. | **true** |
 
 With `retry: true`, ask again later. Otherwise the answer is final for that version.
 
 **The judgements check.** The basic judgements in `maximum_statistics` must equal the converted map's judged notes
-(with the play's mods). The judged ones in `statistics` can't be more than that. A scripted submit with made-up
-statistics gets no pp.
+(with the play's mods). A pass judged every note, so the judged ones in `statistics` must be exactly that many (before
+Pla-ra 2 fewer were let through, so leaving the misses out dodged their cost). A scripted submit with made-up statistics
+gets no pp.
 
 ### `POST /stars`
 

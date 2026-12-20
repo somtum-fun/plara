@@ -27,6 +27,8 @@ Also:
 
   The caller decides what a play without pp counts for. On somtum.fun it still counts on the map's score board.
 - Only plays that **passed** get pp. That's up to the caller; the server checks it.
+- The server's accuracy is the client's, but never more than the ruleset's own score processor makes of the play's
+  judgements, and a pass must have judged every note ([server.md](server.md)).
 
 ## Why misses aren't osu!'s
 
@@ -35,6 +37,19 @@ rulesets, players miss a lot more: the rulesets are new to them, and some (senta
 
 On somtum.fun's plays, osu!'s curve took **16 of 21 ranked passes to almost 0 pp**. Pla-ra uses the *share* of notes
 missed instead, `(1 − misses/N)⁴`. Missing 10% of the notes keeps 0.9⁴ ≈ 66% of the pp, whatever the map's length.
+
+## Dodging rulesets (bosu, touhosu)
+
+In a bullet-dodging ruleset every bullet is a judged note and a miss is a hit taken, so N is thousands of bullets (a
+3,000-object osu! map can be 27,000 touhosu notes). As a share of that, even 191 hits cost under 3%, and with No Fail
+that made getting hit worth more than dodging (Pla-ra 1). Their profiles say `Dodging`, and since Pla-ra 2:
+
+```
+miss factor = 0.97^hits                 (instead of (1 − misses/N)⁴: 10 hits keep 74%, 50 keep 22%)
+length      = length(min(N, 2000))      (bullets aren't length: at most ×1.35)
+```
+
+Everything else (stars, accuracy, No Fail's own cost, mods) is the same.
 
 ## Totals
 

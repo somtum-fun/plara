@@ -3,6 +3,16 @@
 Pla-ra's version is `PlaraProfiles.VERSION`. It changes whenever stars or pp would come out differently. A server
 then works out its plays again.
 
+## 2 (2026-12-20)
+
+- Dodging rulesets (bosu, touhosu, profile `Dodging`): each hit taken costs 3% (0.97^hits) instead of its share of
+  thousands of bullets, and the length bonus counts at most 2,000 notes. No Fail plays that got hit a lot no longer
+  outrank clean ones.
+- sentakki: NF gives pp (with its usual cost), like every other ruleset.
+- Server: a pass must have judged every note (judged == maximum), pp uses at most the accuracy the ruleset's score
+  processor makes of the judgements, and an optional `checksum` (.osu MD5) makes sure the right map file is rated.
+- Since 1: osu!space and keybosu! profiles; timing model counts objects without allocating (same numbers).
+
 ## 1 (2026-11-18)
 
 - First version: stars from the rulesets' own calculators (tau, soyokaze, osu!fps, FPSosu) or Pla-ra's timing model
