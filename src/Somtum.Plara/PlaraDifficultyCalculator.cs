@@ -43,6 +43,7 @@ public class PlaraDifficultyCalculator : DifficultyCalculator
     private const int max_judged_objects = 500_000;
 
     private readonly double scale;
+    private readonly bool dodging;
     private IBeatmap? progressiveBeatmap;
     private int progressiveRootCount;
     private int progressiveObjectCount;
@@ -54,10 +55,16 @@ public class PlaraDifficultyCalculator : DifficultyCalculator
     private double cachedRhythm;
     private double cachedRaw;
 
-    public PlaraDifficultyCalculator(IRulesetInfo ruleset, IWorkingBeatmap beatmap, double scale)
+    /// <summary>
+    /// With <c>dodging</c> (<see cref="PlaraProfile.Dodging"/>: bosu, touhosu), speed mods count as √rate. Dodging
+    /// doesn't get harder in step with the bullet rate the way tapping does, and at the full rate DT 2.0 was most of
+    /// the board.
+    /// </summary>
+    public PlaraDifficultyCalculator(IRulesetInfo ruleset, IWorkingBeatmap beatmap, double scale, bool dodging = false)
         : base(ruleset, beatmap)
     {
         this.scale = scale;
+        this.dodging = dodging;
     }
 
     public override int Version => PlaraProfiles.VERSION;
@@ -152,6 +159,8 @@ public class PlaraDifficultyCalculator : DifficultyCalculator
     protected override IEnumerable<DifficultyHitObject> CreateDifficultyHitObjects(IBeatmap beatmap, Mod[] mods)
     {
         double clockRate = ModUtils.CalculateRateWithMods(mods);
+        if (dodging)
+            clockRate = Math.Sqrt(clockRate);
 
         var chords = new List<List<HitObject>>();
         foreach (var h in JudgedObjects(beatmap.HitObjects))

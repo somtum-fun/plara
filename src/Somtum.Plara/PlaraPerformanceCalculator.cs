@@ -118,7 +118,7 @@ public static class PlaraCalculators
     {
         var profile = ProfileFor(ruleset);
         return profile?.Source == PlaraStarSource.Plara
-            ? new PlaraDifficultyCalculator(ruleset.RulesetInfo, beatmap, profile.Scale)
+            ? new PlaraDifficultyCalculator(ruleset.RulesetInfo, beatmap, profile.Scale, profile.Dodging)
             : ruleset.CreateDifficultyCalculator(beatmap);
     }
 

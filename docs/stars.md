@@ -24,7 +24,9 @@ This is what the rulesets' own calculators gave when Pla-ra was written:
 
 `PlaraDifficultyCalculator` rates a map **after the ruleset has converted it** with the play's mods. That way it sees
 exactly the notes the player plays, and a mod that adds or removes notes (sentakki's EX, a ruleset's own "no
-sliders") is counted with no special case. Rate mods (DT, NC, HT, DC) are applied through the clock rate, as in osu!.
+sliders") is counted with no special case. Rate mods (DT, NC, HT, DC) are applied through the clock rate, as in osu!, except in a
+`Dodging` ruleset (bosu, touhosu), where the clock rate is √rate: dodging doesn't get harder in step with the bullet
+rate the way tapping does, and at the full rate DT 2.0 plays were most of the touhosu board (since Pla-ra 2).
 
 From the converted map it uses only what every ruleset has:
 

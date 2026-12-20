@@ -7,7 +7,7 @@ then works out its plays again.
 
 - Dodging rulesets (bosu, touhosu, profile `Dodging`): each hit taken costs 3% (0.97^hits) instead of its share of
   thousands of bullets, and the length bonus counts at most 2,000 notes. No Fail plays that got hit a lot no longer
-  outrank clean ones.
+  outrank clean ones. Their speed mods count as √rate for stars (DT 2.0 ≈ ×1.41 instead of ×2).
 - sentakki: NF gives pp (with its usual cost), like every other ruleset.
 - Server: a pass must have judged every note (judged == maximum), pp uses at most the accuracy the ruleset's score
   processor makes of the judgements, and an optional `checksum` (.osu MD5) makes sure the right map file is rated.

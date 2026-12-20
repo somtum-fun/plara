@@ -47,9 +47,10 @@ that made getting hit worth more than dodging (Pla-ra 1). Their profiles say `Do
 ```
 miss factor = 0.97^hits                 (instead of (1 − misses/N)⁴: 10 hits keep 74%, 50 keep 22%)
 length      = length(min(N, 2000))      (bullets aren't length: at most ×1.35)
+stars       = speed mods count as √rate (DT 1.5 ≈ ×1.22, DT 2.0 ≈ ×1.41; see stars.md)
 ```
 
-Everything else (stars, accuracy, No Fail's own cost, mods) is the same.
+Everything else (accuracy, No Fail's own cost, mods) is the same.
 
 ## Totals
 
